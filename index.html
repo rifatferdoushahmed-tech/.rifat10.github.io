@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferdoush Ahmed Rifat | Financial Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────────── */
+    :root {
+      --ink:        #0B0F1A;
+      --ink-soft:   #4A5272;
+      --canvas:     #F7F6F2;
+      --white:      #FFFFFF;
+      --gold:       #C8972B;
+      --gold-light: #F0D88A;
+      --teal:       #1A5E6E;
+      --teal-light: #EAF4F7;
+      --border:     #DDD9CF;
+
+      --ff-display: 'DM Serif Display', serif;
+      --ff-body:    'Inter', sans-serif;
+      --ff-mono:    'JetBrains Mono', monospace;
+
+      --radius:  8px;
+      --section: 100px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-body);
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAV ────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(247,246,242,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--teal);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 80px 80px;
+      gap: 60px;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .hero-label::before {
+      content: '';
+      display: block; width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-bio {
+      font-size: 16px;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: .03em;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all .2s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #0e3f4e; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26,94,110,.25); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* hero right — stat card cluster */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .stat-card:first-child {
+      grid-column: span 2;
+      background: var(--teal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .stat-card:first-child .stat-num { color: var(--gold-light); }
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 40px;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      letter-spacing: .02em;
+    }
+    .stat-card:first-child .stat-desc { color: rgba(255,255,255,.7); }
+    .stat-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    /* ─── SECTION UTILITY ────────────────────────────────────────── */
+    section { padding: var(--section) 80px; }
+    .section-eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(30px, 3.5vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ─── SKILLS ─────────────────────────────────────────────────── */
+    #skills { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      background: var(--canvas);
+      transition: border-color .2s, transform .2s;
+    }
+    .skill-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+    .skill-icon { font-size: 28px; margin-bottom: 14px; }
+    .skill-name {
+      font-family: var(--ff-display);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .skill-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+    /* ─── PROJECTS ───────────────────────────────────────────────── */
+    #projects { background: var(--canvas); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(11,15,26,.1);
+    }
+    .project-header {
+      padding: 32px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--teal-light);
+    }
+    .project-num {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+    .project-title {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .project-sub {
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 500;
+    }
+    .project-body { padding: 24px 28px; }
+    .project-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--ink-soft);
+    }
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .meta-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px;
+    }
+    .meta-key {
+      font-weight: 600;
+      color: var(--teal);
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+    .meta-val { color: var(--ink-soft); }
+
+    /* ─── ABOUT ──────────────────────────────────────────────────── */
+    #about {
+      background: var(--ink);
+      color: var(--white);
+    }
+    #about .section-eyebrow { color: var(--gold); }
+    #about .section-title { color: var(--white); }
+    #about .section-sub { color: rgba(255,255,255,.6); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-left p {
+      font-size: 15px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .edu-card {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .edu-school {
+      font-family: var(--ff-display);
+      font-size: 18px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .edu-degree {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+    }
+    .edu-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(200,151,43,.2);
+      color: var(--gold-light);
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────────── */
+    #contact { background: var(--canvas); }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color .2s, transform .2s;
+    }
+    .contact-link:hover { border-color: var(--teal); transform: translateX(4px); }
+    .contact-link-icon { font-size: 22px; }
+    .contact-link small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+    .contact-form {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-field label {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--ink-soft);
+    }
+    .form-field input,
+    .form-field textarea {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--ff-body);
+      font-size: 14px;
+      background: var(--white);
+      color: var(--ink);
+      transition: border-color .2s;
+      outline: none;
+      resize: vertical;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--teal); }
+    .form-field textarea { min-height: 120px; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: 12px;
+    }
+
+    /* ─── DIVIDER ────────────────────────────────────────────────── */
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border: none;
+      margin: 0;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 20px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+      }
+      .hero-right { display: none; }
+      section { padding: 64px 24px; }
+      .about-grid,
+      .contact-wrap { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">FAR // Financial Analyst</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-label">Financial Analyst · BBA · UIU</div>
+    <h1>Ferdoush<br>Ahmed <em>Rifat</em></h1>
+    <p class="hero-bio">
+      Turning raw financial data into actionable insights. Specialising in quantitative modelling, stock return analysis, volatility forecasting, and machine learning applications in finance.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="https://www.linkedin.com/in/ferdoush-ahmed-rifat-a89b54417" target="_blank" class="btn btn-outline">LinkedIn →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-desc">Completed Financial Analysis Projects</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Python</div>
+      <div class="stat-desc">Primary analytical language</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">GARCH</div>
+      <div class="stat-desc">Volatility modelling applied</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">LSTM</div>
+      <div class="stat-desc">Deep learning forecasting</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">BDT</div>
+      <div class="stat-desc">Bangladesh market focus</div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <p class="section-eyebrow">Competencies</p>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <p class="section-sub">A toolkit built across coursework and applied project work in financial data analysis and modelling.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-desc">Pandas, NumPy, Matplotlib, Statsmodels, Scikit-learn, TensorFlow, Arch</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Financial Modelling</div>
+      <div class="skill-desc">Stock return analysis, ARIMA, GARCH, volatility forecasting, time-series analysis</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-desc">LSTM networks, ARIMA benchmarking, model comparison, out-of-sample evaluation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Data Engineering</div>
+      <div class="skill-desc">API data ingestion (World Bank, yfinance), CSV/Excel pipelines, quality auditing</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Data Visualisation</div>
+      <div class="skill-desc">Plotly interactive dashboards, Matplotlib charts, performance comparison plots</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📝</div>
+      <div class="skill-name">Research &amp; Reporting</div>
+      <div class="skill-desc">Data dictionaries, quality control sheets, AI disclosure documentation</div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <p class="section-eyebrow">Case Studies</p>
+    <h2 class="section-title">Financial Analysis Projects</h2>
+    <p class="section-sub">Three end-to-end analytical projects covering equity markets, volatility modelling, and return forecasting.</p>
+  </div>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">PROJECT 01</div>
+        <div class="project-title">Square Pharma Financial Data Pipeline</div>
+        <div class="project-sub">Equity Analysis · Bangladesh Market</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Built a complete data engineering pipeline for Square Pharmaceuticals PLC (SQUAREPHARMA), integrating 5 years of monthly stock prices with annual corporate financials (revenue, EPS, total assets) and World Bank macroeconomic indicators (Bangladesh GDP growth, inflation). Produced a 60-observation master dataset with full quality auditing.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">World Bank API</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Data Quality</span>
+        </div>
+        <div class="project-meta">
+          <div class="meta-item">
+            <span class="meta-key">Coverage</span>
+            <span class="meta-val">2020 – 2024 (60 monthly observations)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Data Sources</span>
+            <span class="meta-val">Corporate reports, stock exchange, World Bank API</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Key Variables</span>
+            <span class="meta-val">Stock returns, EPS, Revenue, GDP growth, Inflation</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Deliverables</span>
+            <span class="meta-val">Mini data dictionary, QC audit sheet, final dataset</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">PROJECT 02 · Team Tornado</div>
+        <div class="project-title">Tesla Volatility Forecasting with GARCH</div>
+        <div class="project-sub">Risk Modelling · US Equity Market</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Applied an AR-GARCH(1,1) model to 5 years of Tesla (TSLA) daily log returns to forecast 30-day forward volatility. Used Auto-ARIMA for mean equation parameter optimisation, validated stationarity via ADF testing, and produced daily and annualised risk metrics with a volatility persistence score of 0.9774 — indicating near-unit-root variance dynamics.
+        </p>
+        <div class="tag-row">
+          <span class="tag">GARCH(1,1)</span>
+          <span class="tag">ARIMA</span>
+          <span class="tag">yfinance</span>
+          <span class="tag">arch</span>
+          <span class="tag">Risk Forecasting</span>
+        </div>
+        <div class="project-meta">
+          <div class="meta-item">
+            <span class="meta-key">Ticker</span>
+            <span class="meta-val">TSLA (NASDAQ)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Model</span>
+            <span class="meta-val">AR-GARCH(1,1), Log-Likelihood: −3636.18</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Persistence</span>
+            <span class="meta-val">α + β = 0.9774 (highly persistent)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Output</span>
+            <span class="meta-val">30-day risk forecast CSV + volatility chart</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">PROJECT 03</div>
+        <div class="project-title">ARIMA vs LSTM Return Forecasting</div>
+        <div class="project-sub">Deep Learning · Model Comparison</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Conducted a head-to-head benchmark of classical ARIMA and deep learning LSTM models for daily log return forecasting on Square Pharmaceuticals 5-year price data. Included ADF stationarity testing, ARIMA grid-search optimisation, LSTM sequence training with early stopping, and full out-of-sample evaluation with RMSE, MAE, and directional accuracy metrics.
+        </p>
+        <div class="tag-row">
+          <span class="tag">LSTM</span>
+          <span class="tag">ARIMA</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Keras</span>
+          <span class="tag">Plotly</span>
+        </div>
+        <div class="project-meta">
+          <div class="meta-item">
+            <span class="meta-key">ARIMA RMSE</span>
+            <span class="meta-val">0.01230 · Directional Acc: 53.2%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">LSTM RMSE</span>
+            <span class="meta-val">0.01231 · Directional Acc: 48.9%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Verdict</span>
+            <span class="meta-val">ARIMA marginally outperformed LSTM on this dataset</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Output</span>
+            <span class="meta-val">30-day return forecast, interactive Plotly dashboard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="gold-rule" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-eyebrow">Background</p>
+      <h2 class="section-title" style="color:#fff;">About Me</h2>
+      <p>
+        I'm Ferdoush Ahmed Rifat, a BBA student at United International University (UIU) with a focus on financial analysis and quantitative methods. My academic journey in finance has been supplemented with hands-on project work applying Python, statistical models, and machine learning to real equity market data.
+      </p>
+      <p>
+        I am deeply interested in the intersection of data science and finance — particularly in using time-series econometrics and deep learning to understand market behaviour, asset pricing, and risk dynamics in both Bangladesh and global markets.
+      </p>
+      <p>
+        My coursework in financial analysis gave me the foundation to build end-to-end analytical pipelines — from data ingestion and quality control through to modelling, forecasting, and communicating results clearly.
+      </p>
+      <div style="margin-top: 32px;">
+        <a href="mailto:rifatferdoushahmed@gmail.com" class="btn btn-primary">Get In Touch →</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="edu-card">
+        <div class="edu-school">United International University</div>
+        <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+        <div class="edu-status">Current Student</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school" style="color:var(--gold-light);">Financial Analysis Coursework</div>
+        <div class="edu-degree" style="color:rgba(255,255,255,.55);">
+          Equity research, time-series modelling, volatility forecasting, and machine learning applications. Applied through three project-based assignments using Python and real market data.
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school" style="color:var(--gold-light);">Technical Toolkit</div>
+        <div class="edu-degree" style="color:rgba(255,255,255,.55);">
+          Python (Pandas, NumPy, TensorFlow, Statsmodels, Arch) · Plotly · Jupyter Notebooks · World Bank API · yfinance · Excel
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">Open to internship opportunities, collaborations, and finance-related discussions.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <a href="mailto:rifatferdoushahmed@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        <div>
+          Email
+          <small>rifatferdoushahmed@gmail.com</small>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/ferdoush-ahmed-rifat-a89b54417" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        <div>
+          LinkedIn
+          <small>ferdoush-ahmed-rifat-a89b54417</small>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <span class="contact-link-icon">🎓</span>
+        <div>
+          United International University
+          <small>BBA Department · Dhaka, Bangladesh</small>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" placeholder="Your name" />
+        </div>
+        <div class="form-field">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="fsubject">Subject</label>
+        <input type="text" id="fsubject" placeholder="What's this about?" />
+      </div>
+      <div class="form-field">
+        <label for="fmsg">Message</label>
+        <textarea id="fmsg" placeholder="Your message…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message →</button>
+      <p id="form-status" style="font-size:13px;color:var(--teal);display:none;margin-top:4px;">✓ Message ready — please send via your email client.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Ferdoush Ahmed Rifat · Financial Analyst Portfolio · Built with intention</p>
+</footer>
+
+<script>
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+
+  // Contact form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('femail').value;
+    const subject = document.getElementById('fsubject').value;
+    const msg = document.getElementById('fmsg').value;
+    const mailto = `mailto:rifatferdoushahmed@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + msg)}`;
+    window.location.href = mailto;
+    document.getElementById('form-status').style.display = 'block';
+  }
+</script>
+</body>
+</html>
